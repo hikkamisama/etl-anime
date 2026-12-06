@@ -1,0 +1,38 @@
+version: 2
+models:
+  - name: images_clean
+    description: One typed image per selected immutable batch.
+    columns:
+      - name: image_id
+        data_tests: [unique, not_null]
+      - name: image_url
+        data_tests: [not_null]
+      - name: rating
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: [safe]
+      - name: content_hash
+        data_tests: [not_null]
+  - name: images
+    description: Latest observed metadata; only changed and new IDs are written.
+    columns:
+      - name: image_id
+        data_tests: [unique, not_null]
+      - name: image_url
+        data_tests: [not_null]
+      - name: rating
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: [safe]
+      - name: content_hash
+        data_tests: [not_null]
+  - name: image_history
+    columns:
+      - name: version_id
+        data_tests: [unique, not_null]
+      - name: image_id
+        data_tests: [not_null]
+      - name: valid_from
+        data_tests: [not_null]

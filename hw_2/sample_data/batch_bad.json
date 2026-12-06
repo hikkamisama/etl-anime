@@ -1,0 +1,204 @@
+{
+  "batch_id": "demo_bad",
+  "observed_at": "2026-11-23T15:11:25.995191Z",
+  "source": "hw1_frozen_demo",
+  "pages": [
+    {
+      "items": [
+        {
+          "url": "https://cdn.nekosapi.com/nekos-api/images/original/c1faac62-010d-4366-afe2-4e2e74d9e17d.webp",
+          "rating": "safe",
+          "color_dominant": [
+            78,
+            127,
+            142
+          ],
+          "color_palette": [
+            [
+              236,
+              232,
+              233
+            ],
+            [
+              55,
+              107,
+              125
+            ],
+            [
+              126,
+              204,
+              213
+            ],
+            [
+              29,
+              35,
+              42
+            ],
+            [
+              153,
+              147,
+              153
+            ],
+            [
+              79,
+              165,
+              180
+            ],
+            [
+              108,
+              184,
+              207
+            ],
+            [
+              21,
+              51,
+              69
+            ],
+            [
+              200,
+              91,
+              85
+            ]
+          ],
+          "artist_name": "Demo Artist (synthetic change)",
+          "tags": [
+            "wet",
+            "girl"
+          ],
+          "source_url": null
+        },
+        {
+          "id": 253,
+          "url": "https://cdn.nekosapi.com/nekos-api/images/original/7ed20623-3552-4a54-837b-afc3fed90694.webp",
+          "rating": "invalid_rating",
+          "color_dominant": [
+            238,
+            225,
+            213
+          ],
+          "color_palette": [
+            [
+              159,
+              90,
+              66
+            ],
+            [
+              122,
+              43,
+              42
+            ],
+            [
+              243,
+              235,
+              226
+            ],
+            [
+              176,
+              120,
+              117
+            ],
+            [
+              214,
+              170,
+              137
+            ],
+            [
+              214,
+              175,
+              169
+            ],
+            [
+              112,
+              103,
+              104
+            ],
+            [
+              176,
+              167,
+              168
+            ],
+            [
+              188,
+              60,
+              148
+            ]
+          ],
+          "artist_name": null,
+          "tags": [
+            "brown_hair",
+            "catgirl",
+            "girl",
+            "kemonomimi",
+            "demo_tag"
+          ],
+          "source_url": null
+        },
+        {
+          "id": 256,
+          "url": "https://cdn.nekosapi.com/nekos-api/images/original/4bb36b15-cc6d-487e-aac6-8bf1f1628acf.webp",
+          "rating": "safe",
+          "color_dominant": [
+            999,
+            0,
+            0
+          ],
+          "color_palette": [
+            [
+              225,
+              208,
+              202
+            ],
+            [
+              62,
+              56,
+              80
+            ],
+            [
+              132,
+              108,
+              129
+            ],
+            [
+              126,
+              206,
+              199
+            ],
+            [
+              90,
+              100,
+              135
+            ],
+            [
+              186,
+              84,
+              112
+            ],
+            [
+              150,
+              142,
+              174
+            ],
+            [
+              93,
+              110,
+              113
+            ],
+            [
+              27,
+              19,
+              26
+            ]
+          ],
+          "artist_name": null,
+          "tags": [
+            "weapon",
+            "girl",
+            "black_hair"
+          ],
+          "source_url": null
+        }
+      ],
+      "count": 3
+    }
+  ]
+}

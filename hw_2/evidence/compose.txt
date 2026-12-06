@@ -1,0 +1,6 @@
+NAME                                IMAGE                               COMMAND                  SERVICE             CREATED         STATUS                     PORTS
+etl-anime-hw2-airflow-db-1          postgres:15                         "docker-entrypoint.s…"   airflow-db          4 hours ago     Up 4 hours (healthy)       5432/tcp
+etl-anime-hw2-airflow-init-1        etl-anime-hw2-airflow:2.10.5-slim   "/bin/bash -ec 'pyth…"   airflow-init        4 minutes ago   Exited (0) 4 minutes ago   
+etl-anime-hw2-airflow-scheduler-1   etl-anime-hw2-airflow:2.10.5-slim   "/usr/bin/dumb-init …"   airflow-scheduler   4 minutes ago   Up 4 minutes (healthy)     8080/tcp
+etl-anime-hw2-airflow-webserver-1   etl-anime-hw2-airflow:2.10.5-slim   "/usr/bin/dumb-init …"   airflow-webserver   4 minutes ago   Up 4 minutes (healthy)     127.0.0.1:8082->8080/tcp
+etl-anime-hw2-warehouse-1           postgres:15                         "docker-entrypoint.s…"   warehouse           4 hours ago     Up 4 hours (healthy)       5432/tcp

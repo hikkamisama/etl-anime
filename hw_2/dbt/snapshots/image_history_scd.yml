@@ -1,0 +1,11 @@
+version: 2
+snapshots:
+  - name: image_history_scd
+    relation: ref('images')
+    config:
+      schema: ods
+      unique_key: image_id
+      strategy: check
+      check_cols: [content_hash]
+      hard_deletes: ignore
+      tags: [history]

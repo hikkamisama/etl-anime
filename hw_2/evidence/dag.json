@@ -1,0 +1,102 @@
+{
+  "dag_id": "anime_catalog",
+  "description": "Загрузка и обновление каталога изображений Nekos API с историей метаданных.",
+  "doc_md": "Каталог хранит ссылки, авторов, теги и цвета изображений для подбора данных.\n\nОдин запуск загружает страницу Nekos API: offset — число пропускаемых записей, limit — размер страницы от 1 до 100. Исходный ответ сохраняется, метаданные проверяются и обновляются в ODS; изменения атрибутов сохраняются в истории SCD2.\n\nПовтор batch_id использует сохранённый ответ. Для нового наблюдения оставьте batch_id пустым или задайте новый ID. Параметры существующего пакета менять нельзя.",
+  "params": {
+    "offset": 0,
+    "limit": 100,
+    "batch_id": null,
+    "source": "api",
+    "sample_file": null
+  },
+  "max_active_runs": 1,
+  "schedule": null,
+  "tasks": [
+    {
+      "task_id": "extract_raw",
+      "upstream": [],
+      "downstream": [
+        "check_raw"
+      ]
+    },
+    {
+      "task_id": "check_raw",
+      "upstream": [
+        "extract_raw"
+      ],
+      "downstream": [
+        "begin_publication"
+      ]
+    },
+    {
+      "task_id": "begin_publication",
+      "upstream": [
+        "check_raw"
+      ],
+      "downstream": [
+        "build_staging"
+      ]
+    },
+    {
+      "task_id": "build_staging",
+      "upstream": [
+        "begin_publication"
+      ],
+      "downstream": [
+        "check_staging"
+      ]
+    },
+    {
+      "task_id": "check_staging",
+      "upstream": [
+        "build_staging"
+      ],
+      "downstream": [
+        "update_ods"
+      ]
+    },
+    {
+      "task_id": "update_ods",
+      "upstream": [
+        "check_staging"
+      ],
+      "downstream": [
+        "snapshot_history"
+      ]
+    },
+    {
+      "task_id": "snapshot_history",
+      "upstream": [
+        "update_ods"
+      ],
+      "downstream": [
+        "build_history_view"
+      ]
+    },
+    {
+      "task_id": "build_history_view",
+      "upstream": [
+        "snapshot_history"
+      ],
+      "downstream": [
+        "check_warehouse"
+      ]
+    },
+    {
+      "task_id": "check_warehouse",
+      "upstream": [
+        "build_history_view"
+      ],
+      "downstream": [
+        "complete_batch"
+      ]
+    },
+    {
+      "task_id": "complete_batch",
+      "upstream": [
+        "check_warehouse"
+      ],
+      "downstream": []
+    }
+  ]
+}

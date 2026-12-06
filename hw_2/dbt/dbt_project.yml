@@ -1,0 +1,13 @@
+name: anime_hw2
+version: '1.0.0'
+config-version: 2
+profile: anime_hw2
+model-paths: [models]
+snapshot-paths: [snapshots]
+test-paths: [tests]
+macro-paths: [macros]
+flags:
+  send_anonymous_usage_stats: false
+models:
+  anime_hw2:
+    +materialized: view

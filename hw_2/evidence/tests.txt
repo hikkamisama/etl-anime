@@ -1,0 +1,39 @@
+test_api_cannot_exceed_requested_limit (test_api.ApiSelectionTest.test_api_cannot_exceed_requested_limit) ... ok
+test_defaults (test_api.ApiSelectionTest.test_defaults) ... ok
+test_invalid_selection (test_api.ApiSelectionTest.test_invalid_selection) ... ok
+test_one_request_for_exact_nonzero_offset_and_limit (test_api.ApiSelectionTest.test_one_request_for_exact_nonzero_offset_and_limit) ... ok
+test_api_replay_reuses_raw_and_rejects_changed_selection (test_control_plane.BatchGuardsTest.test_api_replay_reuses_raw_and_rejects_changed_selection) ... ok
+test_completed_old_batch_is_a_no_op (test_control_plane.BatchGuardsTest.test_completed_old_batch_is_a_no_op) ... ok
+test_registration_is_idempotent (test_control_plane.BatchGuardsTest.test_registration_is_idempotent) ... ok
+test_rejected_input_stays_in_raw_and_does_not_block_good_batch (test_control_plane.BatchGuardsTest.test_rejected_input_stays_in_raw_and_does_not_block_good_batch) ... ok
+test_same_id_cannot_be_replaced_with_different_input (test_control_plane.BatchGuardsTest.test_same_id_cannot_be_replaced_with_different_input) ... ok
+test_sample_file_is_not_restricted_to_demo_names (test_control_plane.BatchGuardsTest.test_sample_file_is_not_restricted_to_demo_names) ... ok
+test_sample_path_cannot_escape_input_directory (test_control_plane.BatchGuardsTest.test_sample_path_cannot_escape_input_directory) ... ok
+test_unfinished_publication_blocks_next_batch (test_control_plane.BatchGuardsTest.test_unfinished_publication_blocks_next_batch) ... ok
+test_unseen_old_batch_cannot_roll_back_watermark (test_control_plane.BatchGuardsTest.test_unseen_old_batch_cannot_roll_back_watermark) ... ok
+[2026-12-06T19:45:17.322+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags
+test_fixed_input_arguments_are_visible (test_dag_arguments.DagArgumentsTest.test_fixed_input_arguments_are_visible) ... ok
+test_request_arguments_keep_native_types (test_dag_arguments.DagArgumentsTest.test_request_arguments_keep_native_types) ... ok
+test_string_batch_ids_are_not_interpreted_as_python_literals (test_dag_arguments.DagArgumentsTest.test_string_batch_ids_are_not_interpreted_as_python_literals) ... ok
+test_tasks_use_named_arguments (test_dag_arguments.DagArgumentsTest.test_tasks_use_named_arguments) ... ok
+test_b_contains_new_and_changed_ids (test_pipeline.InputContractTest.test_b_contains_new_and_changed_ids) ... ok
+test_bad_batch_has_three_independent_violations (test_pipeline.InputContractTest.test_bad_batch_has_three_independent_violations) ... ok
+test_batch_id_cannot_be_a_path_or_sql (test_pipeline.InputContractTest.test_batch_id_cannot_be_a_path_or_sql) ... ok
+test_checksum_is_order_independent_but_content_sensitive (test_pipeline.InputContractTest.test_checksum_is_order_independent_but_content_sensitive) ... ok
+test_duplicates_fail_instead_of_being_dropped (test_pipeline.InputContractTest.test_duplicates_fail_instead_of_being_dropped) ... ok
+test_hw2_rejects_whitespace_in_url (test_pipeline.InputContractTest.test_hw2_rejects_whitespace_in_url) ... ok
+test_integer_contract_excludes_bool_and_bigint_overflow (test_pipeline.InputContractTest.test_integer_contract_excludes_bool_and_bigint_overflow) ... ok
+test_missing_optional_values_are_allowed (test_pipeline.InputContractTest.test_missing_optional_values_are_allowed) ... ok
+test_palette_does_not_accept_boolean_channels (test_pipeline.InputContractTest.test_palette_does_not_accept_boolean_channels) ... ok
+test_real_sample_is_valid (test_pipeline.InputContractTest.test_real_sample_is_valid) ... ok
+test_timestamp_requires_timezone (test_pipeline.InputContractTest.test_timestamp_requires_timezone) ... ok
+test_http_urls (test_validation.SharedValidationTest.test_http_urls) ... ok
+test_invalid_rgb_types_and_ranges (test_validation.SharedValidationTest.test_invalid_rgb_types_and_ranges) ... ok
+test_invalid_urls (test_validation.SharedValidationTest.test_invalid_urls) ... ok
+test_rgb_boundaries (test_validation.SharedValidationTest.test_rgb_boundaries) ... ok
+test_url_predicate_allows_spaces_in_path (test_validation.SharedValidationTest.test_url_predicate_allows_spaces_in_path) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 1.031s
+
+OK

@@ -1,0 +1,7 @@
+apache-airflow==2.10.5
+dbt-core==1.9.4
+dbt-postgres==1.9.0
+psycopg2-binary==2.9.10
+requests==2.32.3
+# OpenTelemetry 1.30 supports protobuf 5, required by dbt.
+opentelemetry-exporter-otlp==1.30.0

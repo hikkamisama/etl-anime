@@ -1,0 +1,10 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: image_batches
+  - name: etl
+    schema: etl
+    tables:
+      - name: batches
