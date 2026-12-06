@@ -4,7 +4,6 @@ import time
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
-from urllib.parse import urlparse
 
 import pandas as pd
 import psycopg2
@@ -13,6 +12,8 @@ from dotenv import dotenv_values
 from psycopg2.extras import Json, execute_values
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
+
+from anime_validation import rgb_valid, valid_url
 
 logger = logging.getLogger("anime_etl")
 
@@ -61,16 +62,6 @@ class Settings:
             timeout=float(values.get("API_TIMEOUT", "30")),
             user_agent=values.get("API_USER_AGENT", cls.user_agent),
         )
-
-
-def valid_url(value):
-    if not isinstance(value, str):
-        return False
-    try:
-        parsed = urlparse(value)
-        return parsed.scheme in {"http", "https"} and bool(parsed.hostname)
-    except ValueError:
-        return False
 
 
 def make_session(settings):
@@ -152,14 +143,6 @@ def extract(settings, raw_dir, session):
     if not records:
         raise ValueError("API вернул пустую выборку; таблица не изменена.")
     return records
-
-
-def rgb_valid(value):
-    return (
-        isinstance(value, list)
-        and len(value) == 3
-        and all(type(channel) is int and 0 <= channel <= 255 for channel in value)
-    )
 
 
 def optional_text(value):
