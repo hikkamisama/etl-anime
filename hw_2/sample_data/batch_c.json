@@ -1,0 +1,50 @@
+{
+  "batch_id": "demo_c",
+  "observed_at": "2026-11-24T15:11:25.995191Z",
+  "source": "hw3_synthetic_color",
+  "pages": [
+    {
+      "items": [
+        {
+          "id": 29813,
+          "url": "https://cdn.nekosapi.com/nekos-api/images/original/c1faac62-010d-4366-afe2-4e2e74d9e17d.webp",
+          "rating": "safe",
+          "color_dominant": [
+            0,
+            0,
+            255
+          ],
+          "color_palette": [
+            [
+              0,
+              0,
+              255
+            ],
+            [
+              240,
+              0,
+              0
+            ],
+            [
+              0,
+              255,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "artist_name": null,
+          "tags": [
+            "wet",
+            "girl"
+          ],
+          "source_url": null
+        }
+      ],
+      "count": 1
+    }
+  ]
+}

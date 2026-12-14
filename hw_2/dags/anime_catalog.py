@@ -19,13 +19,13 @@ from airflow.models.param import Param
         "retry_delay": timedelta(seconds=10),
         "execution_timeout": timedelta(minutes=10),
     },
-    tags=["hw2", "nekos", "dbt"],
+    tags=["hw2", "hw3", "nekos", "dbt"],
     description="Загрузка и обновление каталога изображений Nekos API с историей метаданных.",
     doc_md=(
         "Каталог хранит ссылки, авторов, теги и цвета изображений.\n\n"
-        "Один запуск загружает страницу Nekos API: offset — число пропускаемых записей, "
+        "Один запуск загружает каталог, страницу API или сохранённый пакет: offset — число пропускаемых записей, "
         "limit — размер страницы от 1 до 100. Исходный ответ сохраняется, метаданные "
-        "проверяются и обновляются в ODS; изменения атрибутов сохраняются в истории SCD2.\n\n"
+        "проверяются и обновляются в ODS; изменения атрибутов сохраняются в истории SCD2. Затем обновляется витрина палитр.\n\n"
         "Повтор batch_id использует сохранённый ответ. Для нового наблюдения оставьте "
         "batch_id пустым или задайте новый ID. Параметры существующего пакета менять нельзя."
     ),
@@ -52,8 +52,8 @@ from airflow.models.param import Param
         ),
         "source": Param(
             "api",
-            enum=["api", "sample"],
-            description="api — запрос к источнику; sample — сохранённый JSON-пакет.",
+            enum=["api", "sample", "catalog"],
+            description="catalog — все страницы, api — одна страница, sample — сохранённый пакет.",
             section="Повтор и фиксированный вход",
         ),
         "sample_file": Param(
@@ -150,7 +150,22 @@ def anime_catalog():
         command="test",
         selection="tag:warehouse tag:history",
     )
-    complete_batch(batch_id=final_tests, run_id="{{ run_id | tojson }}")
+    colors = dbt_step.override(task_id="build_image_colors")(
+        batch_id=final_tests,
+        command="run",
+        selection="tag:colors",
+    )
+    mart = dbt_step.override(task_id="update_palette_stats")(
+        batch_id=colors,
+        command="run",
+        selection="palette_stats",
+    )
+    mart_tests = dbt_step.override(task_id="check_mart")(
+        batch_id=mart,
+        command="test",
+        selection="tag:colors tag:mart",
+    )
+    complete_batch(batch_id=mart_tests, run_id="{{ run_id | tojson }}")
 
 
 anime_catalog()

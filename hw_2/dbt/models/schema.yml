@@ -36,3 +36,25 @@ models:
         data_tests: [not_null]
       - name: valid_from
         data_tests: [not_null]
+  - name: image_colors
+    description: Latest HSV groups per image, with the previous key for changed images.
+    columns:
+      - name: image_id
+        data_tests: [unique, not_null]
+      - name: dominant_color_group
+        data_tests: [not_null]
+      - name: palette_diversity
+        data_tests: [not_null]
+  - name: palette_stats
+    description: One row per dominant color group and number of distinct palette groups.
+    columns:
+      - name: dominant_color_group
+        data_tests: [not_null]
+      - name: palette_diversity
+        data_tests: [not_null]
+      - name: image_count
+        data_tests: [not_null]
+      - name: total_tags
+        data_tests: [not_null]
+      - name: with_source_count
+        data_tests: [not_null]

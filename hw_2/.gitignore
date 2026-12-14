@@ -10,3 +10,4 @@ dbt/.user.yml
 logs/
 evidence/local/
 evidence/.acceptance.*
+sample_data/local/

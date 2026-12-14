@@ -1,0 +1,390 @@
+{
+  "runs": [
+    {
+      "run_id": "evidence_20261214T160941237220_initial_catalog",
+      "state": "success",
+      "tasks": {
+        "begin_publication": "success",
+        "extract_raw": "success",
+        "check_raw": "success",
+        "build_history_view": "success",
+        "update_ods": "success",
+        "build_staging": "success",
+        "check_staging": "success",
+        "snapshot_history": "success",
+        "check_warehouse": "success",
+        "update_palette_stats": "success",
+        "build_image_colors": "success",
+        "complete_batch": "success",
+        "check_mart": "success"
+      },
+      "metrics": {
+        "ods_rows": 16209,
+        "raw_pages": 163,
+        "ods_unique": 16209,
+        "history_rows": 16209,
+        "ods_checksum": "e7c5cd894025c4483a27fdb98b0c97d5",
+        "history_unique": 16209,
+        "current_versions": 16209,
+        "history_checksum": "78e60757ab3ec7ad89f7626454ef2e4a"
+      },
+      "conf": {
+        "batch_id": "initial_catalog",
+        "source": "catalog"
+      },
+      "input": {
+        "batch_id": "initial_catalog",
+        "rows": 16209,
+        "sha256": "d3b0506645471a6c5da7dc5fff272331bd3ea98e6837b87146606991169c60c5"
+      }
+    },
+    {
+      "run_id": "evidence_20261214T161148100054_verify_replay",
+      "state": "success",
+      "tasks": {
+        "extract_raw": "success",
+        "check_raw": "success",
+        "begin_publication": "success",
+        "build_staging": "success",
+        "check_staging": "success",
+        "update_ods": "success",
+        "snapshot_history": "success",
+        "build_history_view": "success",
+        "check_warehouse": "success",
+        "update_palette_stats": "success",
+        "check_mart": "success",
+        "complete_batch": "success",
+        "build_image_colors": "success"
+      },
+      "metrics": {
+        "ods_rows": 16209,
+        "raw_pages": 163,
+        "ods_unique": 16209,
+        "history_rows": 16209,
+        "ods_checksum": "e7c5cd894025c4483a27fdb98b0c97d5",
+        "history_unique": 16209,
+        "current_versions": 16209,
+        "history_checksum": "78e60757ab3ec7ad89f7626454ef2e4a"
+      },
+      "conf": {
+        "batch_id": "initial_catalog",
+        "source": "catalog"
+      },
+      "input": {
+        "batch_id": "initial_catalog",
+        "rows": 16209,
+        "sha256": "d3b0506645471a6c5da7dc5fff272331bd3ea98e6837b87146606991169c60c5"
+      }
+    }
+  ],
+  "groups": 60,
+  "images": 16209,
+  "full_recomputation_matches": true,
+  "columns": [
+    "image_count",
+    "total_tags",
+    "with_source_count"
+  ],
+  "palette_stats": {
+    "blue/1": [
+      11,
+      24,
+      2
+    ],
+    "blue/2": [
+      134,
+      345,
+      27
+    ],
+    "blue/3": [
+      593,
+      1692,
+      119
+    ],
+    "blue/4": [
+      811,
+      2434,
+      186
+    ],
+    "blue/5": [
+      413,
+      1319,
+      86
+    ],
+    "blue/6": [
+      131,
+      421,
+      27
+    ],
+    "blue/7": [
+      21,
+      75,
+      4
+    ],
+    "cyan/2": [
+      8,
+      19,
+      4
+    ],
+    "cyan/3": [
+      26,
+      56,
+      5
+    ],
+    "cyan/4": [
+      78,
+      175,
+      18
+    ],
+    "cyan/5": [
+      64,
+      178,
+      15
+    ],
+    "cyan/6": [
+      28,
+      83,
+      1
+    ],
+    "cyan/7": [
+      6,
+      24,
+      2
+    ],
+    "green/2": [
+      2,
+      0,
+      0
+    ],
+    "green/3": [
+      18,
+      28,
+      5
+    ],
+    "green/4": [
+      46,
+      131,
+      9
+    ],
+    "green/5": [
+      31,
+      96,
+      4
+    ],
+    "green/6": [
+      8,
+      31,
+      1
+    ],
+    "green/7": [
+      1,
+      5,
+      0
+    ],
+    "neutral/1": [
+      104,
+      188,
+      12
+    ],
+    "neutral/2": [
+      434,
+      1118,
+      104
+    ],
+    "neutral/3": [
+      1693,
+      4891,
+      395
+    ],
+    "neutral/4": [
+      3149,
+      9843,
+      653
+    ],
+    "neutral/5": [
+      2391,
+      7934,
+      529
+    ],
+    "neutral/6": [
+      811,
+      2815,
+      190
+    ],
+    "neutral/7": [
+      114,
+      412,
+      20
+    ],
+    "neutral/8": [
+      2,
+      13,
+      0
+    ],
+    "orange/1": [
+      9,
+      11,
+      1
+    ],
+    "orange/2": [
+      88,
+      236,
+      17
+    ],
+    "orange/3": [
+      362,
+      979,
+      90
+    ],
+    "orange/4": [
+      578,
+      1726,
+      124
+    ],
+    "orange/5": [
+      372,
+      1183,
+      87
+    ],
+    "orange/6": [
+      92,
+      303,
+      16
+    ],
+    "orange/7": [
+      10,
+      30,
+      2
+    ],
+    "orange/8": [
+      3,
+      13,
+      0
+    ],
+    "pink/2": [
+      27,
+      73,
+      6
+    ],
+    "pink/3": [
+      195,
+      564,
+      48
+    ],
+    "pink/4": [
+      442,
+      1352,
+      92
+    ],
+    "pink/5": [
+      344,
+      1094,
+      82
+    ],
+    "pink/6": [
+      82,
+      266,
+      24
+    ],
+    "pink/7": [
+      8,
+      24,
+      2
+    ],
+    "purple/2": [
+      5,
+      14,
+      1
+    ],
+    "purple/3": [
+      72,
+      209,
+      14
+    ],
+    "purple/4": [
+      196,
+      589,
+      35
+    ],
+    "purple/5": [
+      226,
+      690,
+      63
+    ],
+    "purple/6": [
+      69,
+      218,
+      17
+    ],
+    "purple/7": [
+      11,
+      40,
+      2
+    ],
+    "red/1": [
+      1,
+      2,
+      1
+    ],
+    "red/2": [
+      114,
+      329,
+      24
+    ],
+    "red/3": [
+      527,
+      1583,
+      121
+    ],
+    "red/4": [
+      684,
+      2071,
+      150
+    ],
+    "red/5": [
+      310,
+      1003,
+      54
+    ],
+    "red/6": [
+      88,
+      276,
+      24
+    ],
+    "red/7": [
+      8,
+      23,
+      4
+    ],
+    "yellow/2": [
+      4,
+      6,
+      1
+    ],
+    "yellow/3": [
+      19,
+      41,
+      4
+    ],
+    "yellow/4": [
+      67,
+      181,
+      17
+    ],
+    "yellow/5": [
+      50,
+      144,
+      11
+    ],
+    "yellow/6": [
+      16,
+      44,
+      6
+    ],
+    "yellow/7": [
+      2,
+      4,
+      0
+    ]
+  }
+}

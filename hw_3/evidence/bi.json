@@ -1,0 +1,188 @@
+{
+  "query": "\nselect dominant_color_group, palette_diversity, image_count, total_tags, with_source_count\nfrom mart.palette_stats\nwhere (%(color)s is null or dominant_color_group = %(color)s)\n  and (%(diversity)s is null or palette_diversity = %(diversity)s)\norder by 1, 2\n",
+  "tests": [
+    {
+      "filters": {},
+      "sql_kpi": [
+        16209.0,
+        4.12,
+        21.95
+      ],
+      "metabase_kpi": [
+        16209,
+        4.12,
+        21.95
+      ],
+      "checked_cards": 6,
+      "sample_rows": [
+        [
+          "blue",
+          1,
+          11,
+          24,
+          2
+        ],
+        [
+          "blue",
+          2,
+          134,
+          345,
+          27
+        ],
+        [
+          "blue",
+          3,
+          593,
+          1692,
+          119
+        ],
+        [
+          "blue",
+          4,
+          811,
+          2434,
+          186
+        ],
+        [
+          "blue",
+          5,
+          413,
+          1319,
+          86
+        ]
+      ]
+    },
+    {
+      "filters": {
+        "color": "blue"
+      },
+      "sql_kpi": [
+        2114.0,
+        3.93,
+        21.33
+      ],
+      "metabase_kpi": [
+        2114,
+        3.93,
+        21.33
+      ],
+      "checked_cards": 6,
+      "sample_rows": [
+        [
+          "blue",
+          1,
+          11,
+          24,
+          2
+        ],
+        [
+          "blue",
+          2,
+          134,
+          345,
+          27
+        ],
+        [
+          "blue",
+          3,
+          593,
+          1692,
+          119
+        ],
+        [
+          "blue",
+          4,
+          811,
+          2434,
+          186
+        ],
+        [
+          "blue",
+          5,
+          413,
+          1319,
+          86
+        ]
+      ]
+    },
+    {
+      "filters": {
+        "diversity": 4
+      },
+      "sql_kpi": [
+        6051.0,
+        4.0,
+        21.22
+      ],
+      "metabase_kpi": [
+        6051,
+        4.0,
+        21.22
+      ],
+      "checked_cards": 6,
+      "sample_rows": [
+        [
+          "blue",
+          4,
+          811,
+          2434,
+          186
+        ],
+        [
+          "cyan",
+          4,
+          78,
+          175,
+          18
+        ],
+        [
+          "green",
+          4,
+          46,
+          131,
+          9
+        ],
+        [
+          "neutral",
+          4,
+          3149,
+          9843,
+          653
+        ],
+        [
+          "orange",
+          4,
+          578,
+          1726,
+          124
+        ]
+      ]
+    },
+    {
+      "filters": {
+        "color": "blue",
+        "diversity": 4
+      },
+      "sql_kpi": [
+        811.0,
+        4.0,
+        22.93
+      ],
+      "metabase_kpi": [
+        811,
+        4.0,
+        22.93
+      ],
+      "checked_cards": 6,
+      "sample_rows": [
+        [
+          "blue",
+          4,
+          811,
+          2434,
+          186
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+catalog-init-1  | Waiting for initial_catalog: evidence_20261214T160941237220_initial_catalog
+catalog-init-1  | initial_catalog: success {'begin_publication': 'success', 'extract_raw': 'success', 'check_raw': 'success', 'build_history_view': 'success', 'update_ods': 'success', 'build_staging': 'success', 'check_staging': 'success', 'snapshot_history': 'success', 'check_warehouse': 'success', 'update_palette_stats': 'success', 'build_image_colors': 'success', 'complete_batch': 'success', 'check_mart': 'success'}
+catalog-init-1  | Catalog ready: 16209 images
+catalog-init-1  | Using published batch initial_catalog (16209 images)
+verification-1  | [2026-12-14T16:11:36.236+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags
+verification-1  | ....................................
+verification-1  | ----------------------------------------------------------------------
+verification-1  | Ran 36 tests in 1.589s
+verification-1  |
+verification-1  | OK
+verification-1  | demo_a: 28 groups, 28 written, [] removed
+verification-1  | demo_b: 29 groups, 9 written, [] removed
+verification-1  | demo_c: 28 groups, 1 written, ['cyan/4'] removed
+verification-1  | demo_c: 28 groups, 0 written, [] removed
+verification-1  | Waiting for verify_replay: evidence_20261214T161148100054_verify_replay
+verification-1  | verify_replay: success {'extract_raw': 'success', 'check_raw': 'success', 'begin_publication': 'success', 'build_staging': 'success', 'check_staging': 'success', 'update_ods': 'success', 'snapshot_history': 'success', 'build_history_view': 'success', 'check_warehouse': 'success', 'update_palette_stats': 'success', 'check_mart': 'success', 'complete_batch': 'success', 'build_image_colors': 'success'}
+verification-1  | Replay OK: 16209 images, 60 groups, no rewrites
+verification-1  | Metabase OK: 4 filter combinations
+verification-1  | Aggregation: 182.775 → 2.975 ms
+verification-1  | Verification passed. Reports: /tmp/verification
+metabase-init-1  | /dashboard/1  (6 cards)
+metabase-init-1  | /dashboard/1  (6 cards)

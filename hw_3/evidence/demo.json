@@ -1,0 +1,381 @@
+[
+  {
+    "run_id": "evidence_20261214T152243316630_hw3_batch_a_0",
+    "state": "success",
+    "tasks": {
+      "check_raw": "success",
+      "extract_raw": "success",
+      "begin_publication": "success",
+      "build_staging": "success",
+      "check_staging": "success",
+      "update_ods": "success",
+      "snapshot_history": "success",
+      "build_image_colors": "success",
+      "build_history_view": "success",
+      "check_warehouse": "success",
+      "complete_batch": "success",
+      "update_palette_stats": "success",
+      "check_mart": "success"
+    },
+    "metrics": {
+      "ods_rows": 100,
+      "ods_unique": 100,
+      "ods_checksum": "0f4743642983165a93ca960e018a5d47",
+      "history_rows": 100,
+      "history_unique": 100,
+      "history_checksum": "1834255029d2f73bd59f9ea090c43d79",
+      "current_versions": 100,
+      "raw_pages": 1
+    },
+    "conf": {
+      "source": "sample",
+      "sample_file": "batch_a.json"
+    },
+    "input": {
+      "batch_id": "demo_a",
+      "rows": 100,
+      "sha256": "f80da71bae8c1b93aee9e9ad387103af857c81b6ffe0ac84e5f6621368dd020c"
+    },
+    "groups": 28,
+    "images": 100,
+    "full_recomputation_matches": true,
+    "updated": {
+      "blue/2": [
+        1,
+        2,
+        0
+      ],
+      "blue/3": [
+        4,
+        6,
+        0
+      ],
+      "blue/4": [
+        7,
+        17,
+        0
+      ],
+      "blue/5": [
+        2,
+        5,
+        0
+      ],
+      "blue/6": [
+        1,
+        6,
+        0
+      ],
+      "cyan/4": [
+        1,
+        2,
+        0
+      ],
+      "cyan/5": [
+        1,
+        1,
+        0
+      ],
+      "green/4": [
+        2,
+        5,
+        1
+      ],
+      "neutral/1": [
+        1,
+        4,
+        1
+      ],
+      "neutral/2": [
+        2,
+        5,
+        1
+      ],
+      "neutral/3": [
+        9,
+        29,
+        1
+      ],
+      "neutral/4": [
+        21,
+        65,
+        6
+      ],
+      "neutral/5": [
+        11,
+        35,
+        2
+      ],
+      "neutral/6": [
+        7,
+        23,
+        4
+      ],
+      "neutral/7": [
+        2,
+        11,
+        2
+      ],
+      "orange/3": [
+        1,
+        0,
+        0
+      ],
+      "orange/4": [
+        2,
+        5,
+        0
+      ],
+      "orange/5": [
+        1,
+        3,
+        1
+      ],
+      "orange/6": [
+        3,
+        6,
+        0
+      ],
+      "pink/4": [
+        6,
+        15,
+        0
+      ],
+      "purple/3": [
+        4,
+        15,
+        0
+      ],
+      "purple/5": [
+        1,
+        5,
+        0
+      ],
+      "red/3": [
+        2,
+        7,
+        1
+      ],
+      "red/4": [
+        2,
+        6,
+        0
+      ],
+      "red/5": [
+        2,
+        6,
+        0
+      ],
+      "yellow/3": [
+        1,
+        1,
+        1
+      ],
+      "yellow/4": [
+        1,
+        1,
+        0
+      ],
+      "yellow/5": [
+        2,
+        7,
+        1
+      ]
+    },
+    "removed": [],
+    "dbt": [
+      "Done. PASS=12 WARN=0 ERROR=0 SKIP=0 TOTAL=12"
+    ]
+  },
+  {
+    "run_id": "evidence_20261214T152322005837_hw3_batch_b_1",
+    "state": "success",
+    "tasks": {
+      "begin_publication": "success",
+      "build_staging": "success",
+      "update_ods": "success",
+      "snapshot_history": "success",
+      "build_history_view": "success",
+      "build_image_colors": "success",
+      "update_palette_stats": "success",
+      "check_mart": "success",
+      "extract_raw": "success",
+      "complete_batch": "success",
+      "check_raw": "success",
+      "check_staging": "success",
+      "check_warehouse": "success"
+    },
+    "metrics": {
+      "ods_rows": 110,
+      "ods_unique": 110,
+      "ods_checksum": "fd8c6a8a980a2bf31a4b35a4fff959ef",
+      "history_rows": 112,
+      "history_unique": 112,
+      "history_checksum": "4055dbce670b4a5bbe3d40e2a3bb9f0f",
+      "current_versions": 110,
+      "raw_pages": 3
+    },
+    "conf": {
+      "source": "sample",
+      "sample_file": "batch_b.json"
+    },
+    "input": {
+      "batch_id": "demo_b",
+      "rows": 110,
+      "sha256": "6a02a781c8ce2fbaec4cb0955e8c2681bb1597f9ab53592a9d631c90db269fbf"
+    },
+    "groups": 29,
+    "images": 110,
+    "full_recomputation_matches": true,
+    "updated": {
+      "blue/4": [
+        10,
+        25,
+        3
+      ],
+      "cyan/4": [
+        1,
+        2,
+        0
+      ],
+      "neutral/2": [
+        3,
+        8,
+        1
+      ],
+      "neutral/3": [
+        11,
+        34,
+        1
+      ],
+      "neutral/4": [
+        21,
+        66,
+        6
+      ],
+      "neutral/5": [
+        12,
+        40,
+        2
+      ],
+      "orange/3": [
+        2,
+        2,
+        0
+      ],
+      "purple/6": [
+        1,
+        2,
+        0
+      ],
+      "red/5": [
+        3,
+        10,
+        0
+      ]
+    },
+    "removed": [],
+    "dbt": [
+      "Done. PASS=12 WARN=0 ERROR=0 SKIP=0 TOTAL=12"
+    ]
+  },
+  {
+    "run_id": "evidence_20261214T152400968785_hw3_batch_c_2",
+    "state": "success",
+    "tasks": {
+      "extract_raw": "success",
+      "check_raw": "success",
+      "begin_publication": "success",
+      "build_staging": "success",
+      "check_staging": "success",
+      "update_ods": "success",
+      "snapshot_history": "success",
+      "build_history_view": "success",
+      "check_warehouse": "success",
+      "build_image_colors": "success",
+      "check_mart": "success",
+      "complete_batch": "success",
+      "update_palette_stats": "success"
+    },
+    "metrics": {
+      "ods_rows": 110,
+      "ods_unique": 110,
+      "ods_checksum": "227eeb11729e47daa9df2039a31b02ce",
+      "history_rows": 113,
+      "history_unique": 113,
+      "history_checksum": "0d14dfa87f65d87a9693420a97b68ed5",
+      "current_versions": 110,
+      "raw_pages": 4
+    },
+    "conf": {
+      "source": "sample",
+      "sample_file": "batch_c.json"
+    },
+    "input": {
+      "batch_id": "demo_c",
+      "rows": 1,
+      "sha256": "eb734d4083b19473275b6e5974eaf00e32642b5c920d3ad08f76486ec0386f62"
+    },
+    "groups": 28,
+    "images": 110,
+    "full_recomputation_matches": true,
+    "updated": {
+      "blue/4": [
+        11,
+        27,
+        3
+      ]
+    },
+    "removed": [
+      "cyan/4"
+    ],
+    "dbt": [
+      "Done. PASS=12 WARN=0 ERROR=0 SKIP=0 TOTAL=12"
+    ]
+  },
+  {
+    "run_id": "evidence_20261214T152445359885_hw3_batch_c_3",
+    "state": "success",
+    "tasks": {
+      "check_staging": "success",
+      "build_history_view": "success",
+      "update_ods": "success",
+      "check_raw": "success",
+      "snapshot_history": "success",
+      "begin_publication": "success",
+      "build_staging": "success",
+      "check_warehouse": "success",
+      "complete_batch": "success",
+      "update_palette_stats": "success",
+      "build_image_colors": "success",
+      "check_mart": "success",
+      "extract_raw": "success"
+    },
+    "metrics": {
+      "ods_rows": 110,
+      "ods_unique": 110,
+      "ods_checksum": "227eeb11729e47daa9df2039a31b02ce",
+      "history_rows": 113,
+      "history_unique": 113,
+      "history_checksum": "0d14dfa87f65d87a9693420a97b68ed5",
+      "current_versions": 110,
+      "raw_pages": 4
+    },
+    "conf": {
+      "source": "sample",
+      "sample_file": "batch_c.json"
+    },
+    "input": {
+      "batch_id": "demo_c",
+      "rows": 1,
+      "sha256": "eb734d4083b19473275b6e5974eaf00e32642b5c920d3ad08f76486ec0386f62"
+    },
+    "groups": 28,
+    "images": 110,
+    "full_recomputation_matches": true,
+    "updated": {},
+    "removed": [],
+    "dbt": [
+      "Done. PASS=12 WARN=0 ERROR=0 SKIP=0 TOTAL=12"
+    ]
+  }
+]

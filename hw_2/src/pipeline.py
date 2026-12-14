@@ -89,7 +89,7 @@ def validate_records(records):
 
 
 @contextmanager
-def warehouse():
+def warehouse(*, autocommit=False):
     connection = psycopg2.connect(
         host=os.environ["WAREHOUSE_HOST"],
         port=os.environ.get("WAREHOUSE_PORT", "5432"),
@@ -100,8 +100,12 @@ def warehouse():
         options="-c timezone=UTC -c statement_timeout=60000",
     )
     try:
-        with connection:
+        if autocommit:
+            connection.autocommit = True
             yield connection
+        else:
+            with connection:
+                yield connection
     finally:
         connection.close()
 
@@ -113,6 +117,32 @@ def api_params(conf):
     if type(limit) is not int or not 1 <= limit <= 100:
         raise ValueError("limit must be an integer in 1..100")
     return {"offset": offset, "limit": limit, "rating": "safe"}
+
+
+def download(session):
+    pages = []
+    count = None
+    ids = set()
+    while count is None or len(ids) < count:
+        offset = len(ids)
+        response = session.get(
+            "https://api.nekosapi.com/v4/images",
+            params={"rating": "safe", "limit": 100, "offset": offset},
+            timeout=(10, 30),
+        )
+        response.raise_for_status()
+        page = response.json()
+        if count is None:
+            count = page["count"]
+        if page["count"] != count or not page["items"]:
+            raise ValueError(f"Catalog changed or empty page at offset {offset}")
+        ids.update(item["id"] for item in page["items"])
+        if len(ids) != offset + len(page["items"]) or len(ids) > count:
+            raise ValueError(f"Duplicate IDs or inconsistent count at offset {offset}")
+        pages.append(page)
+        if len(pages) % 10 == 0 or len(ids) == count:
+            LOGGER.info("Downloaded %s / %s", len(ids), count)
+    return pages
 
 
 def fetch_api(batch_id, request_params):
@@ -133,6 +163,13 @@ def fetch_api(batch_id, request_params):
                 )
             ),
         )
+        if not request_params:
+            return {
+                "batch_id": batch_id,
+                "observed_at": observed_at,
+                "source": "nekos_api_safe_full",
+                "pages": download(session),
+            }
         response = session.get(
             "https://api.nekosapi.com/v4/images",
             params=request_params,
@@ -174,10 +211,14 @@ def register_batch(conf, run_id):
         batch_id = checked_id(envelope["batch_id"])
         if conf.get("batch_id") and conf["batch_id"] != batch_id:
             raise ValueError("batch_id must match the saved input")
-    elif source == "api":
+    elif source in ("api", "catalog"):
         if conf.get("sample_file"):
             raise ValueError("sample_file is only applicable to source=sample")
-        request_params = api_params(conf)
+        if source == "api":
+            request_params = api_params(conf)
+        expected_source = (
+            "nekos_api_safe_full" if source == "catalog" else "nekos_api_safe"
+        )
         batch_id = checked_id(
             conf.get("batch_id")
             or "api_" + hashlib.sha256(run_id.encode()).hexdigest()[:24]
@@ -189,7 +230,7 @@ def register_batch(conf, run_id):
             )
             existing = cursor.fetchone()
             if existing:
-                if existing[0] != "nekos_api_safe":
+                if existing[0] != expected_source:
                     raise ValueError("batch_id is already used by another source")
                 if existing[1] != request_params:
                     raise ValueError(
@@ -199,7 +240,7 @@ def register_batch(conf, run_id):
                 return batch_id
         envelope = fetch_api(batch_id, request_params)
     else:
-        raise ValueError("source must be sample or api")
+        raise ValueError("source must be sample, api or catalog")
     pages = envelope["pages"]
     if (
         not isinstance(pages, list)
@@ -326,6 +367,9 @@ def run_dbt(batch_id, command, selection):
         "--select",
         selection,
     ]
+    # The ODS reconciliation also references the mart, built later in the DAG.
+    if command == "test":
+        args.extend(["--indirect-selection", "cautious"])
     LOGGER.info("dbt %s --select %s batch_id=%s", command, selection, batch_id)
     try:
         result = subprocess.run(
